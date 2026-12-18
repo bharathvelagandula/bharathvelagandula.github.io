@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bharath Velagandula | Demand & Inventory Planning</title>
+<meta name="description" content="Bharath Velagandula: supply chain planner focused on demand management. MBA in Business Analytics, University of Scranton.">
+<style>
+  :root{
+    --bg:#0f1316; --soft:#13181b; --card:#171d21; --ink:#e7ecea; --muted:#9aa6a1; --line:#252d32;
+    --accent:#8fd6b4; --accent-soft:rgba(143,214,180,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,19,22,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .brand{font-weight:600;color:var(--ink)}
+  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--muted);font-size:15px}
+  nav ul a:hover{color:var(--ink)}
+  @media (max-width:720px){nav ul{display:none}}
+
+  /* Buttons */
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:500;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:border-color .15s,background .15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.dark:hover{color:#0f1316}
+  button.btn{font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+  .btn.shown{user-select:all;-webkit-user-select:all;cursor:text}
+  .btn.dark{background:var(--accent);color:#0f1316;border-color:var(--accent)}
+  .btn.dark:hover{background:#a8e2c6;border-color:#a8e2c6}
+  .link{font-weight:500;font-size:15px;border-bottom:1px solid transparent}
+  .link:hover{border-bottom-color:var(--accent)}
+
+  /* Sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  section.alt{background:var(--soft)}
+  .label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h2{font-size:30px;line-height:1.25;margin:0 0 16px;letter-spacing:-.4px;font-weight:650}
+  h3{font-size:18px;margin:0 0 6px;font-weight:600}
+  p{margin:0 0 14px}
+  .lead{font-size:19px;color:var(--muted);max-width:680px}
+  .muted{color:var(--muted)}
+
+  /* Hero */
+  .hero{padding:96px 0 72px;border-top:none}
+  .hero h1{font-size:46px;line-height:1.1;margin:0 0 18px;letter-spacing:-1px;font-weight:700}
+  .hero .lead{margin-bottom:30px}
+  .hero .meta{margin-top:26px;font-size:15px;color:var(--muted)}
+  .hero .meta span:not(:last-child)::after{content:"·";margin:0 10px;color:var(--line)}
+  @media (max-width:600px){.hero{padding:64px 0 52px}.hero h1{font-size:36px}h2{font-size:25px}}
+
+  /* Quote */
+  .quote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:26px 0 0;font-size:19px;font-weight:500}
+
+  /* Grids */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  @media (max-width:680px){.grid2{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .box p{margin:0;color:var(--muted);font-size:16px}
+  .num{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px}
+
+  /* Steps */
+  .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .steps .dot{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .steps p{margin:0;color:var(--muted);font-size:16px}
+  .note{margin-top:20px;font-size:16px;color:var(--muted)}
+
+  /* Flow */
+  .flow{display:flex;align-items:stretch;gap:12px;margin-top:28px}
+  .flow .box{flex:1}
+  .flow .arrow{display:flex;align-items:center;color:var(--muted);font-size:22px}
+  @media (max-width:680px){.flow{flex-direction:column}.flow .arrow{justify-content:center;transform:rotate(90deg)}}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--soft)}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;color:var(--accent)}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+  .stat .n{font-size:26px;font-weight:700;line-height:1.1}
+  .stat .l{font-size:14px;color:var(--muted);margin-top:4px}
+  @media (max-width:600px){.stats{grid-template-columns:1fr}}
+
+  /* Project */
+  .project{border:1px solid var(--line);border-radius:14px;padding:30px;background:var(--card)}
+  .project .ctx{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .project ul{margin:0 0 22px;padding-left:20px}
+  .project li{margin:6px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .tag{font-size:13px;padding:3px 10px;border-radius:6px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+  .small{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .small .box h3{font-size:16px}
+  .small .box p{font-size:15px;margin-bottom:10px}
+  @media (max-width:760px){.small{grid-template-columns:1fr}}
+
+  /* Experience / education */
+  .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .row .when{font-size:15px;color:var(--muted)}
+  .row + ul{margin:12px 0 0;padding-left:20px;color:var(--ink)}
+  .row + ul li{margin:6px 0}
+  .stack{display:grid;gap:14px;margin-top:24px}
+  .plain{margin:0;padding-left:20px}
+  .plain li{margin:5px 0}
+
+  .center{text-align:center}
+  .center .lead{margin:0 auto 26px}
+  .center .btns{justify-content:center}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:26px 0;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Bharath Velagandula</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="label">Demand &amp; Inventory Planning</p>
+    <h1>I turn complex demand into a simple plan a business can run every week.</h1>
+    <p class="lead">Supply chain planner focused on demand management. I build planning processes where one agreed forecast drives the labor plan, the inventory plan and the order.</p>
+    <div class="btns">
+      <a class="btn dark" href="#work">View my work</a>
+      <a class="btn" href="https://www.linkedin.com/in/bharath-velagandula-057993176/">LinkedIn</a>
+    </div>
+    <div class="meta"><span>Scranton, PA</span><span>MBA, Business Analytics</span></div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <p class="label">About me</p>
+    <h2>Simplifying complexity is how I plan.</h2>
+    <p class="lead">I approach demand planning the way strong planning teams do: <b>start small, learn, improve, then scale.</b></p>
+    <p>In my featured project, I began with a focused slice of one business's sales data. I studied it from several angles (trend, seasonality, demand drivers and probability), then turned what I learned into a repeatable weekly planning process.</p>
+    <p>I believe demand planning is mainly about people. Tools produce the numbers, but people decide what to do with them.</p>
+    <p class="quote">Technology spots the change. People understand what it means for the business, and make the decision.</p>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="alt" id="approach">
+  <div class="wrap">
+    <p class="label">My planning principles</p>
+    <h2>Four ideas behind everything I build.</h2>
+    <div class="grid2">
+      <div class="box"><span class="num">01</span><h3>Start small, then scale</h3><p>Prove the method on a small scope first. Expand only once it works and people trust it.</p></div>
+      <div class="box"><span class="num">02</span><h3>Process, people, technology</h3><p>All three matter, but people come first. A forecast is only useful if the team understands it and acts on it.</p></div>
+      <div class="box"><span class="num">03</span><h3>Improve every cycle (PDCA)</h3><p>Plan, Do, Check, Act. Each week we measure accuracy and bias, learn and adjust.</p></div>
+      <div class="box"><span class="num">04</span><h3>Built to last</h3><p>Follow proven best practices, not shortcuts, so the process keeps working after hand-off.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMAND MANAGEMENT -->
+<section>
+  <div class="wrap">
+    <p class="label">How I manage demand</p>
+    <h2>Four steps, one connected process.</h2>
+    <ol class="steps">
+      <li><span class="dot">1</span><div><h3>Plan demand</h3><p>Build a statistical baseline and a range of likely outcomes, not just one number.</p></div></li>
+      <li><span class="dot">2</span><div><h3>Communicate demand</h3><p>Share one agreed forecast so every team plans from the same number.</p></div></li>
+      <li><span class="dot">3</span><div><h3>Influence demand</h3><p>Account for promotions, events and business decisions that change what customers buy.</p></div></li>
+      <li><span class="dot">4</span><div><h3>Manage &amp; prioritize demand</h3><p>When supply is tight, decide clearly what gets served first, and why.</p></div></li>
+    </ol>
+    <p class="note"><b>Demand collaboration</b> ties it together: the best forecast brings in input from sales, operations, finance and customers, in a simple, organized way.</p>
+  </div>
+</section>
+
+<!-- CONNECTED PLANNING -->
+<section class="alt">
+  <div class="wrap">
+    <p class="label">Connected planning</p>
+    <h2>Align inside first. Then collaborate outside.</h2>
+    <p class="lead">Planning used to mean spreadsheets passed by email and arguments over whose numbers were right. Today, APIs and EDI keep systems in sync automatically.</p>
+    <div class="flow">
+      <div class="box"><span class="num">Step 1</span><h3>Internal alignment</h3><p>Connect internal systems and teams so everyone works from one version of the truth.</p></div>
+      <div class="arrow">→</div>
+      <div class="box"><span class="num">Step 2</span><h3>External collaboration</h3><p>Share forecasts with suppliers and customers so the whole supply chain plans together.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section>
+  <div class="wrap">
+    <p class="label">Principles that scale</p>
+    <h2>Same foundation, from one store to a global enterprise.</h2>
+    <p class="lead">My featured project runs at the weekly level. The same principles carry through every planning horizon.</p>
+    <table>
+      <thead><tr><th>Level</th><th>Cadence</th><th>Focus</th></tr></thead>
+      <tbody>
+        <tr><td>S&amp;OE</td><td>Weekly</td><td>Execute the plan and respond to short-term change</td></tr>
+        <tr><td>S&amp;OP</td><td>Monthly</td><td>Balance demand and supply across teams</td></tr>
+        <tr><td>IBP</td><td>Monthly to yearly</td><td>Connect operating plans to financial and strategic goals</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The foundation is the same at every level: one agreed forecast, a steady review cycle and strong collaboration.</p>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="alt" id="work">
+  <div class="wrap">
+    <p class="label">Featured work</p>
+    <h2>One-Number Demand Planning System</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">26%</div><div class="l">lower forecast error than a naive benchmark</div></div>
+      <div class="stat"><div class="n">22%</div><div class="l">further error cut from weekly demand reviews</div></div>
+      <div class="stat"><div class="n">84%</div><div class="l">of days inside the P10–P90 range (target 80%)</div></div>
+    </div>
+    <div class="project">
+      <div class="ctx">Quick-service restaurant · Independent industry engagement · Jan 2026 – Present</div>
+      <p>The business was ordering inventory and scheduling staff with no forecast, no demand review and no accuracy measure. I built a weekly S&amp;OE process where one approved forecast drives both the labor plan and the replenishment order.</p>
+      <ul>
+        <li><b>Baseline:</b> tested 12 models on two years of daily sales. ETS with regression on event and weather drivers performed best (WAPE 14.9% vs. 20.1%).</li>
+        <li><b>Weekly demand review:</b> events, promotions and weather adjustments are logged, capped at ±30% and scored by Forecast Value Added.</li>
+        <li><b>Results:</b> a four-week live test against actual sales cut daily error from 11.4% to 8.9%, with only +0.7% bias.</li>
+        <li><b>One number, many plans:</b> the forecast sets shift staffing (3–6 crew) and case-pack orders for 14 ingredients, using BOM explosion and a P80 safety buffer. 106 SKUs are segmented by ABC-XYZ.</li>
+      </ul>
+      <div class="tags"><span class="tag">S&amp;OE</span><span class="tag">Forecasting</span><span class="tag">FVA</span><span class="tag">Safety stock</span><span class="tag">ABC-XYZ</span><span class="tag">Excel</span></div>
+      <div class="btns">
+        <a class="btn dark" href="https://bharathvelagandula.github.io/one-number-demand-planning/agent.html">Live demo</a>
+        <a class="btn" href="https://bharathvelagandula.github.io/one-number-demand-planning/">Project overview</a>
+        <a class="btn" href="https://github.com/bharathvelagandula/one-number-demand-planning">GitHub</a>
+      </div>
+    </div>
+
+    <div class="small">
+      <div class="box"><h3>Inventory Optimization &amp; EOQ</h3><p>Compared the current ordering policy with EOQ for ~27,000 units/month; set order quantity at ~4,243 units and a reorder point of 1,800.</p></div>
+      <div class="box"><h3>Macroeconomic Demand Model</h3><p>Regression on 23 years of manufacturing sales (R² = 0.946). New construction was the strongest demand driver.</p><a class="link" href="https://github.com/bharathvelagandula/Multi-Linear-Regression-macroeconomic-demand-model">GitHub →</a></div>
+      <div class="box"><h3>SAP ByDesign ERP Lab</h3><p>Set up master data and ran purchase orders, goods receipts and sales orders end to end (P2P and O2C).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <p class="label">Experience</p>
+    <h2>Planning work against capacity.</h2>
+    <div class="stack">
+      <div class="box">
+        <div class="row"><div><h3>Senior Operations Planning Analyst</h3><div class="muted" style="font-size:15px">Accenture · Hyderabad, India · Official title: Senior Process Associate</div></div><div class="when">May 2021 – Aug 2024</div></div>
+        <ul>
+          <li>Planned daily targets and team workload from weekly incoming volume, and tracked actual vs. plan.</li>
+          <li>Built Excel trackers and Power BI dashboards for volume, accuracy and turnaround time.</li>
+          <li>Kept weekly quality accuracy at 95–98% against a 90% target; trained 3–4 new associates.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="label" style="margin-top:48px">Education &amp; certifications</p>
+    <div class="stack" style="margin-top:12px">
+      <div class="box"><div class="row"><div><h3>MBA, Business Analytics</h3><div class="muted" style="font-size:15px">University of Scranton, Kania School of Management</div></div><div class="when">May 2026</div></div></div>
+      <div class="box"><div class="row"><div><h3>Bachelor of Commerce</h3><div class="muted" style="font-size:15px">Bharatiya Vidya Bhavan's Vivekananda College, Hyderabad</div></div><div class="when">2020</div></div></div>
+      <div class="box">
+        <ul class="plain">
+          <li>MIT Supply Chain Analytics, MITx via edX · 2026</li>
+          <li>ASCM Professional Membership · 2026</li>
+          <li>SAP Materials Management (MM) · 2022</li>
+          <li>SQL and Relational Databases, cognitiveclass.ai · 2024</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="alt center" id="contact">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h2>Let's connect.</h2>
+    <p class="lead">I enjoy talking about demand, supply chains and how to make planning simpler. Feel free to reach out.</p>
+    <div class="btns">
+      <button class="btn dark" id="em" type="button">Email me</button>
+      <a class="btn" href="https://www.linkedin.com/in/bharath-velagandula-057993176/">LinkedIn</a>
+      <a class="btn" href="https://github.com/bharathvelagandula">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('em').addEventListener('click',function(){
+    var e='bharathvelagandula@gmail.com';
+    var t=document.createElement('span');
+    t.className='btn dark shown'; t.textContent=e;
+    this.replaceWith(t);
+    if(navigator.clipboard){navigator.clipboard.writeText(e).then(function(){
+      t.textContent=e+'  ✓ copied';
+      setTimeout(function(){t.textContent=e},2000);
+    },function(){});}
+  });
+</script>
+<footer>© 2026 Bharath Velagandula</footer>
+
+</body>
+</html>
